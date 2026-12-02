@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weve Security — Mentor Matching Report | Inovexus Founders Club</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b1220;--pn:#111a2e;--pn2:#16223b;--tx:#e6edf7;--mu:#8ea0bd;--ac:#22d3ee;--bd:#24324f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);display:flex;gap:18px;padding:12px 28px;align-items:center;flex-wrap:wrap}
+nav b{color:var(--ac);margin-right:12px}nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--tx)}
+main{max-width:1240px;margin:0 auto;padding:28px}h1{font-size:34px;margin:6px 0}h2{font-size:22px;margin:42px 0 14px;border-left:4px solid var(--ac);padding-left:12px}
+.sub{color:var(--mu)}.muted{color:var(--mu)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px}.kpi b{font-size:26px;display:block;color:var(--ac)}.kpi span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:16px}.box h4{margin:0 0 6px;color:var(--ac);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.area{background:var(--pn);border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:12px;padding:16px}.area h3{margin:0;color:var(--c)}.ak span{font-size:24px;font-weight:700}.area p{font-size:14px;margin:8px 0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tm{background:linear-gradient(135deg,#132544,#1b1640);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}.tm small{color:var(--ac);text-transform:uppercase;font-size:11px;letter-spacing:.06em}.tm span{color:var(--mu);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filters button{background:var(--pn2);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px}.filters button.on{background:var(--ac);color:#04131a;border-color:var(--ac)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}.card p{margin:0;font-size:14px}
+.ch{display:flex;justify-content:space-between;gap:10px}.ch h3{margin:0;font-size:18px}.meta{color:var(--mu);font-size:12px}
+.sc{text-align:center;background:var(--pn2);border-radius:10px;padding:6px 10px;min-width:62px}.sc b{font-size:22px;color:var(--ac);display:block;line-height:1}.sc small{color:var(--mu);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.ac{font-size:11px;border:1px solid var(--c);color:var(--c);border-radius:20px;padding:2px 8px}
+.ask{background:var(--pn2);border-radius:8px;padding:8px 10px}.flag{font-size:13px;color:#fcd34d;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:8px;padding:6px 10px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tg{font-size:11px;background:#1d2b48;color:#b8c7e0;border-radius:6px;padding:2px 7px}
+.cf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:auto}.bar{width:80px;height:6px;background:#22314f;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.cf a{color:var(--ac);margin-left:auto}.pill{border-radius:20px;padding:1px 8px;font-size:11px}.prev{background:#3b2a12;color:#fbbf24}.fresh{background:#0f3b30;color:#34d399}.gr{background:#2b1e4a;color:#c4b5fd;margin-left:4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.charts .box{height:320px}.charts canvas{max-height:260px}
+.conf{display:flex;gap:18px;align-items:center}.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--ac) 280.8deg,#22314f 0);display:grid;place-items:center}.ring div{width:94px;height:94px;border-radius:50%;background:var(--pn);display:grid;place-items:center;font-size:28px;font-weight:700}
+ul{margin:6px 0;padding-left:18px}li{margin:3px 0;font-size:14px}
+footer{color:var(--mu);font-size:12px;margin:40px 0 10px;text-align:center}
+</style></head><body>
+<nav><b>🛡️ Weve Security × Inovexus</b><a href="#profile">Startup profile</a><a href="#areas">Mentoring areas</a><a href="#team">Proposed team</a><a href="#mentors">Mentors</a><a href="#dash">Dashboard</a><a href="#conf">Confidence</a></nav>
+<main>
+<div class="sub">Founders Club · Mentor Matching Report · 2 December 2026</div>
+<h1>Weve Security — Mentor Matching</h1>
+<div class="sub">Vendor-neutral AI security-operations platform (graph-first environment model) · Seed · Ireland</div>
+<div class="kpis">
+<div class="kpi"><b>50</b><span>Mentors matched</span></div>
+<div class="kpi"><b>13</b><span>Top-tier (DMF ≥ 8.0)</span></div>
+<div class="kpi"><b>19</b><span>With cyber-domain fit</span></div>
+<div class="kpi"><b>535</b><span>Profiles scored (+ Granola)</span></div>
+<div class="kpi"><b>33</b><span>Not on earlier shortlists</span></div>
+<div class="kpi"><b>78</b><span>Global confidence /100</span></div>
+</div>
+
+<h2 id="profile">Startup profile</h2>
+<div class="grid">
+<div class="box"><h4>What they build</h4>A vendor-neutral defence layer that builds a deterministic, continuously updated model of the customer's security environment (identities, assets, devices, sessions, telemetry) before AI reasoning, then automates Investigation (live), Response (closed beta), Detection and Posture (roadmap).</div>
+<div class="box"><h4>Founder & team</h4>Cian Young (solo founder/CEO): 10 years cyber-engineering in the Irish Defence Forces; built Workday's SOC from scratch (40 analysts, $34m budget). Six engineers (ex-AWS, Airbus/Palantir, Workday) + commercial lead Sam Fryer (ex-CRO InfoDesk). Planned hires: Head of GTM, Head of Security Research, Head of Product.</div>
+<div class="box"><h4>Traction</h4>~$280.6k contracted ARR from 2 paying customers (Tesco, Upvest), renewals Jan 2027; wins over Microsoft Sentinel Copilot and Google SecOps. Near-term: ClickUp, Macy's, Incode, DigitalOcean ($579k potential ACV), Block (~$250k) H1 2027.</div>
+<div class="box"><h4>Round</h4>Up to €5m priced Seed at €10m pre (€15m post) led by Elkstone; Atlantic Bridge and Earlybird; ~85% reported committed. 24-month runway; use of funds 50% product/research, 30% GTM, 20% CS/expansion.</div>
+<div class="box"><h4>Market & ICP</h4>Regulated mid-market FinTech, banking, insurance (1–10k employees, $100–300k ACV, 6–12 month cycles), then large enterprise ($200k–$1m). Competitors: Dropzone, Prophet, Qevlar, 7AI, Torq; incumbents Microsoft, Google, CrowdStrike.</div>
+<div class="box"><h4>Key risks the mentors address</h4><ul><li>Customer concentration (2 accounts)</li><li>Founder-led selling → repeatable GTM</li><li>Integration readiness & vendor-stability concerns (Rubrik loss)</li><li>Retention & module expansion unproven</li></ul></div>
+</div>
+
+<h2 id="areas">Mentoring areas</h2>
+<p class="sub">Derived from the IC memo's "Areas where the Founders Club can add value" and the central underwriting question: can Weve turn reference customers into repeatable acquisition, retention and module expansion?</p>
+<div class="grid"><div class="area" style="--c:#22d3ee"><h3>Cyber domain &amp; CISO access</h3><div class="ak"><span>19</span> mentors</div><p>Credibility with CISOs and qualified introductions to enterprise security decision-makers in Europe and the US; independent view on AI-agent controls.</p><p><b>KPIs:</b> CISO intros → PoVs; advisory board formed</p><p><b>Best fits:</b> Carlo Schupp, Simone Pezzoli, Henrik Davidsson, Philip Hoyer</p><p class="muted"><b>Coverage:</b> Cyber-native operators are present (ex-CISOs, Microsoft/Okta field security, security vendors) but few have sold an AI-SOC or SIEM product; US CISO networks are thin.</p></div><div class="area" style="--c:#a78bfa"><h3>Enterprise sales &amp; PoV conversion</h3><div class="ak"><span>25</span> mentors</div><p>Turn founder-led, referral-driven wins into a repeatable engine: account qualification, PoV→contract conversion (4 live PoVs, $579k potential ACV), Head of GTM hire.</p><p><b>KPIs:</b> PoV win rate; $1m ARR in 2–3 quarters; $2–3m in 18 months</p><p><b>Best fits:</b> Simone Pezzoli, Henrik Davidsson, Renaud Perrier, Miguel Angel Fañanas Martinez</p><p class="muted"><b>Coverage:</b> Strong bench of enterprise CROs; security-specific sellers (FireEye/Vectra/Check Point) are the differentiator.</p></div><div class="area" style="--c:#34d399"><h3>Customer success &amp; land-and-expand</h3><div class="ak"><span>5</span> mentors</div><p>Land-and-expand from Investigation into Response/Detection; January 2027 renewals at Tesco and Upvest; path to the 150% NRR target.</p><p><b>KPIs:</b> Jan 2027 renewals; NRR; expansion ACV $200–500k</p><p><b>Best fits:</b> Frederic Kingue Johnson, Pierrick Joliveau, Damian Minski, Elisabeth Bykoff</p><p class="muted"><b>Coverage:</b> Good CS/NRR operators, none security-native.</p></div><div class="area" style="--c:#fbbf24"><h3>Partnerships, channel &amp; strategic</h3><div class="ak"><span>23</span> mentors</div><p>MSSP and SI channels, hyperscaler marketplaces (while competing with Microsoft/Google), integration partners, and the strategic-acquirer map.</p><p><b>KPIs:</b> Partner-sourced pipeline; integrations coverage; acquirer relationships</p><p><b>Best fits:</b> Carlo Schupp, Henrik Davidsson, Philip Hoyer, Renaud Perrier</p><p class="muted"><b>Coverage:</b> Good depth on MSSP/SI channel and hyperscaler alliances; conflict checks needed for Microsoft/Google employees.</p></div><div class="area" style="--c:#f472b6"><h3>Series A readiness &amp; fundraising</h3><div class="ak"><span>16</span> mentors</div><p>Series A readiness after the €5m priced Seed (Atlantic Bridge, Elkstone, Earlybird): metrics, narrative, US cyber investors.</p><p><b>KPIs:</b> Series A metrics pack; board cadence; investor pipeline</p><p><b>Best fits:</b> Carlo Schupp, Renaud Perrier, Régis Cazenave, Ranny Nachmias</p><p class="muted"><b>Coverage:</b> Solid; few mentors with direct cyber-VC networks (Ranny Nachmias, Shruti Tournatory).</p></div></div>
+
+<h2 id="team">Proposed mentor team</h2>
+<p class="sub">Security-native core plus one GTM and one CS operator. Alternates: Régis Cazenave (MSSP/SOC partner lens), Miguel Angel Fañanas Martinez (security sales leadership), Frederic Kingue Johnson (CRO), Shruti Tournatory (US CXO/Series A). Office Hours: Philip Hoyer (Okta CISO networks) and Christophe Chol (PoV→contract, paid sessions).</p>
+<div class="team"><div class="tm"><small>Lead mentor</small><b>Carlo Schupp</b><span>Graph-driven CIAM SaaS exit to Thales, ex-CISO/CTO, Deloitte cyber partner</span></div><div class="tm"><small>Channel &amp; security sales</small><b>Henrik Davidsson</b><span>FireEye/Vectra AI/Check Point; MSSP and global-SI revenue</span></div><div class="tm"><small>CISO network (conflict check)</small><b>Simone Pezzoli</b><span>CISOs4AI founder; ex-CISO Barclays; Microsoft security advisor</span></div><div class="tm"><small>Customer success &amp; US</small><b>Pierrick Joliveau</b><span>NRR and CS scaling, NY-based</span></div><div class="tm"><small>Series A &amp; US landing</small><b>Renaud Perrier</b><span>Virtru international P&amp;L; US/UK landing; PE operating partner</span></div></div>
+
+<h2 id="mentors">Matched mentors (50)</h2>
+<div class="filters" id="f">
+<button class="on" data-f="all">All</button><button data-f="Top">Top tier</button><button data-f="Strong">Strong</button><button data-f="Qualified">Qualified</button>
+<button data-f="CYB">Cyber domain &amp; CISO access</button><button data-f="ENT">Enterprise sales &amp; PoV conversion</button><button data-f="CSX">Customer success &amp; land-and-expand</button><button data-f="PAR">Partnerships, channel &amp; strategic</button><button data-f="FIN">Series A readiness &amp; fundraising</button>
+</div>
+<div class="cards" id="cards"><article class="card" data-tier="Top" data-areas="CYB PAR FIN">
+<div class="ch"><div><h3>Carlo Schupp</h3><div class="meta">Leuven, Belgium · Mentoring in Program </div></div>
+<div class="sc"><b>9.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Closest operator analogue to Weve in the community: CEO of Scaled Access (ex-miaa Guard), a graph-driven CIAM SaaS he took from zero revenue to a PE-backed exit that ended up in Thales; earlier launched a global cyber SaaS as Deloitte EMEA partner, COO through the WISeKey/SealSQ IPO and CISO/CTO roles (SWIFT, TrustBuilder).</p>
+<p class="ask"><b>How they help Weve:</b> Lead mentor: graph-first product strategy, enterprise security buyer trust (controls, auditability), exit positioning toward Thales/Cisco-type acquirers.</p>
+<div class="flag">⚠ Already lead mentor on Flowlines and matched to Colibri (AI security) — check capacity and any overlap with Colibri before proposing.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Identity/CIAM</span><span class="tg">SaaS</span><span class="tg">CEO/CTO</span><span class="tg">Exit</span><span class="tg">IPO</span><span class="tg">Product architecture</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/carloschupp" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="CYB ENT">
+<div class="ch"><div><h3>Simone Pezzoli</h3><div class="meta">Italy · Onboarded </div></div>
+<div class="sc"><b>9.2</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Former CISO/CTO across Barclays, Bupa, GE Avio Aero, Autostrade and Haier Europe; now Customer Security Officer / Chief Security Advisor EMEA at Microsoft. Founder of CISOs4AI (peer network on AI in security) and co-founder of ASSOCISO — exactly the CISO community Weve needs to reach.</p>
+<p class="ask"><b>How they help Weve:</b> Buyer-side validation of the AI-SOC pitch, CISO intros in Italy/Western Europe, how banks and insurers procure autonomous investigation.</p>
+<div class="flag">⚠ Microsoft employee and Weve competes with Sentinel Copilot — run a conflict-of-interest check before intro; angel investor.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Financial services</span><span class="tg">Cloud</span><span class="tg">CISO network</span><span class="tg">Security strategy</span><span class="tg">GDPR/risk</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/simone-pezzoli-emba-29a28014" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="PAR ENT CYB">
+<div class="ch"><div><h3>Henrik Davidsson</h3><div class="meta">Stockholm, Sweden · Onboarded </div></div>
+<div class="sc"><b>9.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Two decades selling security (FireEye, Vectra AI, IRONSCALES, Check Point, Cisco, Juniper). Built indirect revenue through global SIs (Accenture, Deloitte, IBM, KPMG, NTT) and MSSPs/distributors (Orange, NTT, Arrow, Westcon); tripled MSSP revenue two years running. Vectra AI (AI-driven detection) is directly adjacent to Weve&#x27;s Detection roadmap.</p>
+<p class="ask"><b>How they help Weve:</b> MSSP strategy (Tesco&#x27;s ~$6m MSSP budget is the expansion prize), SI partnerships, enterprise security sales leadership; Head of GTM hiring profile.</p>
+<div class="flag">⚠ Matched to Colibri previously — confirm availability.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Networking</span><span class="tg">Channel/MSSP</span><span class="tg">Global SIs</span><span class="tg">Enterprise sales</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/henrikdavidsson" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="CYB PAR">
+<div class="ch"><div><h3>Philip Hoyer</h3><div class="meta">Madrid, Spain · Granola lead <span class="pill gr">Granola only</span></div></div>
+<div class="sc"><b>8.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>Granola-only (onboarding call 16 Nov 2026, Madrid). Ex-Okta Field CTO who owned customer advisory boards and set up Okta&#x27;s CISO networks; earlier at a startup acquired by ActivIdentity (customer IAM for banks), ~10 years at HID, interim CTPO at TrustBuilder. Strategic alliances with Google, Apple, Microsoft and MNOs.</p>
+<p class="ask"><b>How they help Weve:</b> Design a Weve CISO advisory board, field-CTO playbook for technical sales, identity-graph credibility with buyers (Okta is one of Weve&#x27;s integration surfaces).</p>
+<div class="flag">⚠ Not in Affinity yet. No personal investment until ~Q2 2027 → advisory/Office Hours track only. Pitched his own B2B &#x27;base layer&#x27; licence — keep separate from mentoring.</div>
+<div class="tags"><span class="tg">Identity/IAM</span><span class="tg">Cybersecurity</span><span class="tg">Banking</span><span class="tg">Field CTO</span><span class="tg">CISO advisory boards</span><span class="tg">Standards/alliances</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><span class="muted">No LinkedIn on file</span></div>
+</article><article class="card" data-tier="Top" data-areas="PAR ENT FIN">
+<div class="ch"><div><h3>Renaud Perrier</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>8.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Ran Virtru&#x27;s (data-security SaaS) international P&amp;L across EMEA/APAC, opened LumApps&#x27; New York office, CPO at LumApps and Once For All, Microsoft/Google background; now PE operating partner. Onboarding notes put compliance/sovereignty/cybersecurity and UK↔Europe↔US landing in his scope.</p>
+<p class="ask"><b>How they help Weve:</b> US landing sequencing, hyperscaler ISV/co-sell motion, board-level Series A narrative for a security SaaS.</p>
+<div class="flag">⚠ Previously shortlisted for industrial/channel briefs — here matched specifically for security SaaS P&amp;L.</div>
+<div class="tags"><span class="tg">Data security</span><span class="tg">B2B SaaS</span><span class="tg">Cloud</span><span class="tg">International P&amp;L</span><span class="tg">Google Cloud ISV</span><span class="tg">PE/M&amp;A</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/renaudp/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="PAR CYB FIN">
+<div class="ch"><div><h3>Régis Cazenave</h3><div class="meta">Rotterdam, Netherlands · Onboarded </div></div>
+<div class="sc"><b>8.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>General Manager Europe for S2 Grupo, a Spanish cybersecurity / managed-SOC firm, leading multi-country entry and new entities; ex-CEO of an AI startup (ReliaSol, Series A extension); 25 years of P&amp;L at Schneider, Sulzer, Belden. Advises cyber, deeptech and AI startups on partnerships and fundraising; angel investor.</p>
+<p class="ask"><b>How they help Weve:</b> How managed-SOC providers buy and partner (MSSP as channel vs. competitor), European expansion, investor readiness.</p>
+
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Industrial</span><span class="tg">AI</span><span class="tg">Market entry</span><span class="tg">M&amp;A</span><span class="tg">Fundraising readiness</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/regiscazenave" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="ENT PAR CYB">
+<div class="ch"><div><h3>Miguel Angel Fañanas Martinez</h3><div class="meta">Pozuelo de Alarcón, Spain · Onboarded </div></div>
+<div class="sc"><b>8.5</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>25+ years of cybersecurity and SaaS sales leadership at FireEye, Cyberbit (SOC/cyber-range platform), DigiCert, Salesforce and Telefónica, with multi-million revenue outcomes across Europe and LatAm and MSSP/SI partner exposure.</p>
+<p class="ask"><b>How they help Weve:</b> Building the security sales team and comp plan, PoV-to-contract discipline, Iberia/LatAm enterprise doors.</p>
+
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Telecom</span><span class="tg">SaaS</span><span class="tg">Sales leadership</span><span class="tg">Channel</span><span class="tg">Pricing</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/miguelfananasmanagingdirector?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="FIN CYB">
+<div class="ch"><div><h3>Ranny Nachmias</h3><div class="meta">Valencia, Spain · Approved to onboard </div></div>
+<div class="sc"><b>8.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Co-founded and sold an Intel Capital-backed cybersecurity startup; ex-MD of Intel Ignite; active angel in security companies (Kodem, Oligo Security, Lasso Security). Brings the Israeli cyber playbook and an investor network that understands security metrics.</p>
+<p class="ask"><b>How they help Weve:</b> Series A readiness for a security company, benchmarking against Israeli AI-SOC competitors (7AI, Torq), US cyber VC intros.</p>
+<div class="flag">⚠ Approved to onboard, not yet active. Founder exit is self-reported (company name not on file).</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">AI security</span><span class="tg">Exited founder</span><span class="tg">Angel</span><span class="tg">Investor network</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/rannynachmias?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAAACH4BMBj0_0SkG227ipvdca3WOr3crHjwE" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="FIN PAR CYB">
+<div class="ch"><div><h3>Christophe Aulnette</h3><div class="meta">Paris, France · Special request only </div></div>
+<div class="sc"><b>8.3</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Former President of Microsoft France and CEO of Altran; board roles at Board of Cyber, Wavestone and Dathena (exited to Proofpoint) and RSD (to Rocket Software); senior operating partner at Seven2. Strongest exit/board lens in the pool for a security asset.</p>
+<p class="ask"><b>How they help Weve:</b> Board composition, exit landscape (Cisco, CrowdStrike, Palo Alto, Zscaler), French CAC40 CISO doors.</p>
+<div class="flag">⚠ Status &#x27;Special request only&#x27; — ask Philippe before approaching.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Enterprise software</span><span class="tg">Board/Chair</span><span class="tg">Exit</span><span class="tg">Corporate strategy</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/christopheaulnette/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="FIN ENT">
+<div class="ch"><div><h3>Shruti Tournatory</h3><div class="meta">Lisbon, Portugal · Onboarded </div></div>
+<div class="sc"><b>8.2</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Built Sapphire Ventures&#x27; enterprise CXO network from scratch and ran its GTM Centre of Excellence for eight years; now Partner at ICONIQ. Direct route to US enterprise CIO/CISO buyers and a growth-investor view on what makes a Series A security company fundable.</p>
+<p class="ask"><b>How they help Weve:</b> US CXO intros for PoVs, Series A metrics (NRR, payback, pipeline coverage), positioning for Tier-1 US funds.</p>
+<div class="flag">⚠ Partner at a fund — check conflicts; previously shortlisted for B2B SaaS GTM.</div>
+<div class="tags"><span class="tg">Enterprise SaaS</span><span class="tg">VC</span><span class="tg">Enterprise CXO network</span><span class="tg">GTM CoE</span><span class="tg">Series B+</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/stournatory/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="ENT CSX">
+<div class="ch"><div><h3>Frederic Kingue Johnson</h3><div class="meta">Madrid, Spain · Onboarded </div></div>
+<div class="sc"><b>8.2</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#34d399">Customer success &amp; land-and-expand</span></div>
+<p>Employee #21 at Contentsquare, grew France ARR €2M→€30M and doubled EMEA South/LatAm; now CRO of D-EDGE (€100M+ SaaS, 180+ people, 25 countries). The best &#x27;founder-led → repeatable enterprise engine&#x27; operator in the community.</p>
+<p class="ask"><b>How they help Weve:</b> Designing the Head of GTM role, account qualification, turning 4 live PoVs into a forecastable pipeline.</p>
+<div class="flag">⚠ Recurring name across GTM briefs — use for the GTM seat only if no security-native CRO is available.</div>
+<div class="tags"><span class="tg">B2B SaaS</span><span class="tg">Enterprise</span><span class="tg">CRO</span><span class="tg">Sales org scaling</span><span class="tg">Market entry</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/frederickinguejohnson/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="CSX ENT">
+<div class="ch"><div><h3>Pierrick Joliveau</h3><div class="meta">New York, United States · Onboarded </div></div>
+<div class="sc"><b>8.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#34d399">Customer success &amp; land-and-expand</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>New York-based CS leader: built Criteo Retail Media CS from 5 to 60 across 10 countries, lifted Kevel NRR from 94% to 103%; fractional Chief Customer Officer for European SaaS entering the US. Early career in cybersecurity engineering.</p>
+<p class="ask"><b>How they help Weve:</b> Renewal playbook for Tesco/Upvest (Jan 2027), expansion into Response/Detection, the 150% NRR target, first US customer-facing hire.</p>
+<div class="flag">⚠ Frequently shortlisted (Kebra, CRO bench) — balance load.</div>
+<div class="tags"><span class="tg">B2B SaaS</span><span class="tg">AdTech</span><span class="tg">Customer success</span><span class="tg">NRR</span><span class="tg">US market</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://linkedin.com/in/pierrickjoliveau" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Top" data-areas="ENT FIN">
+<div class="ch"><div><h3>Xavier Prelat</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>8.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Enterprise sales at Oracle, BEA, CA Technologies (incl. its security/identity portfolio) and AWS; CRO of Elevo (acquired 2025). Angel in ~15 B2B SaaS/devtools/infra companies (ForePaaS → OVHcloud, TwicPics → Frontify).</p>
+<p class="ask"><b>How they help Weve:</b> Selling technical infrastructure to large enterprises, sales hiring, angel co-investment in the round.</p>
+
+<div class="tags"><span class="tg">Infrastructure/DevTools</span><span class="tg">B2B SaaS</span><span class="tg">CRO</span><span class="tg">Enterprise sales</span><span class="tg">Angel</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/prelat" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT PAR FIN">
+<div class="ch"><div><h3>Guillaume Balas</h3><div class="meta">Paris, France · Mentoring in Program </div></div>
+<div class="sc"><b>7.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Co-founder/CRO of 3scale (API management, acquired by Red Hat): 500+ enterprise contracts and €6.7M raised. Knows the vendor-neutral integration-layer sale and how a strategic acquirer values one.</p>
+<p class="ask"><b>How they help Weve:</b> Integration-led enterprise sales (Rubrik lesson), developer/partner ecosystem, acquirer positioning.</p>
+<div class="flag">⚠ Inovexus GP; already mentoring Go-Fuzed and Lemrock.</div>
+<div class="tags"><span class="tg">API/Infrastructure SaaS</span><span class="tg">Exited founder</span><span class="tg">CRO</span><span class="tg">Fundraising</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/guillaumebalas/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT FIN">
+<div class="ch"><div><h3>Alasdair Rambaud</h3><div class="meta">Alpharetta, United States · Onboarded </div></div>
+<div class="sc"><b>7.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>CRO/CGO at Accertify, CardinalCommerce (acquired by Visa), EverC; CEO of SecuredTouch (behavioural security/fraud) — scaled revenue orgs from Series A to pre-exit in the US, with French-American background.</p>
+<p class="ask"><b>How they help Weve:</b> US security/risk buyer motion, fintech ICP (Weve&#x27;s mid-market wedge), revenue-org design to exit.</p>
+
+<div class="tags"><span class="tg">Fraud/Risk</span><span class="tg">Payments</span><span class="tg">Fintech</span><span class="tg">CRO/CEO</span><span class="tg">US market</span><span class="tg">Series A→exit</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/alasdair-rambaud/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR ENT">
+<div class="ch"><div><h3>Omar O&#x27;Sullivan</h3><div class="meta">Greystones, Ireland · Approved to onboard </div></div>
+<div class="sc"><b>7.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Dublin-based CPO; leadership team at AYLIEN through its acquisition by Quantexa (graph-based decision intelligence for banks&#x27; financial-crime teams); CPO at Evercam. Only Irish product leader in the pool and a direct read on graph-entity products sold to regulated buyers.</p>
+<p class="ask"><b>How they help Weve:</b> Head of Product hire and roadmap governance, Irish ecosystem (Enterprise Ireland, Dublin talent), graph-product positioning.</p>
+<div class="flag">⚠ Approved to onboard, not yet active.</div>
+<div class="tags"><span class="tg">AI/Data SaaS</span><span class="tg">Ireland</span><span class="tg">CPO</span><span class="tg">Product scaling</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/omarosullivan/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR FIN">
+<div class="ch"><div><h3>Jan Puzicha</h3><div class="meta">Bonn, Germany · Onboarded </div></div>
+<div class="sc"><b>7.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>CTO at Recommind (acquired by OpenText) and CTO/SVP Product at LeanIX (acquired by SAP) — LeanIX is a graph model of the enterprise IT landscape, the closest product analogue to Weve&#x27;s environment model. UC Berkeley ML background; board/advisor roles at several AI startups.</p>
+<p class="ask"><b>How they help Weve:</b> Productising a customer-specific environment graph, roadmap prioritisation (Detection vs Posture), Head of Product hire.</p>
+
+<div class="tags"><span class="tg">Enterprise SaaS</span><span class="tg">AI/ML</span><span class="tg">CTO/CPO</span><span class="tg">Exits</span><span class="tg">Board</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://de.linkedin.com/in/jan-puzicha-b8a0464" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="CYB">
+<div class="ch"><div><h3>Magnus Vallstedt</h3><div class="meta">Stockholm, Sweden · Onboarded </div></div>
+<div class="sc"><b>7.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>CISSP since 2004; 15 years at Microsoft on high-security and defence architecture, then Principal Cybersecurity Architect / Head of Architecture at Nixu; founded a cyber consultancy. Strong technical credibility for reviewing Weve&#x27;s controls (constrained permissions, human-in-the-loop) and a natural rapport with Cian&#x27;s Defence Forces background.</p>
+<p class="ask"><b>How they help Weve:</b> Independent security-architecture review for enterprise due diligence, NIS2/public-sector angle, Nordic buyers.</p>
+<div class="flag">⚠ Advisor profile rather than GTM door-opener.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Public sector/Defence</span><span class="tg">Security architecture</span><span class="tg">Zero Trust</span><span class="tg">NIS</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/magnusvallstedt" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="FIN ENT">
+<div class="ch"><div><h3>Matthieu Boutard</h3><div class="meta">n/a · Onboarded </div></div>
+<div class="sc"><b>7.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Co-founder/President of Bodyguard (AI moderation — a trust/safety product sold to enterprises), raised an €11M Series A; seven years at Google sales/partnerships including Ireland; earlier co-founded a company acquired by Groupon.</p>
+<p class="ask"><b>How they help Weve:</b> Founder-to-founder Series A preparation, selling AI decision systems where false negatives matter.</p>
+
+<div class="tags"><span class="tg">AI trust &amp; safety</span><span class="tg">SaaS</span><span class="tg">Co-founder</span><span class="tg">Series A</span><span class="tg">Google sales</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/matthieu-side-side/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="CSX">
+<div class="ch"><div><h3>Damian Minski</h3><div class="meta">Berlin, Germany · Mentoring Office Hour </div></div>
+<div class="sc"><b>7.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#34d399">Customer success &amp; land-and-expand</span></div>
+<p>As VP Customer Success &amp; Ops at charles grew clients 25→350 with 115–160% NRR and led pricing/packaging from pre-seed to Series A.</p>
+<p class="ask"><b>How they help Weve:</b> Expansion pricing by environment size and automation level, module-upsell sequencing, CS hiring.</p>
+<div class="flag">⚠ Office Hours mentor status; previously shortlisted for e-commerce SaaS.</div>
+<div class="tags"><span class="tg">MarTech SaaS</span><span class="tg">Customer success</span><span class="tg">NRR</span><span class="tg">Pricing/packaging</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/damianminski" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR CSX">
+<div class="ch"><div><h3>Elisabeth Bykoff</h3><div class="meta">Austin, United States · Onboarded </div></div>
+<div class="sc"><b>7.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#34d399">Customer success &amp; land-and-expand</span></div>
+<p>Austin-based; global alliances and customer success/post-sales at Agiloft, Conga/Apttus and YayPay; built PwC&#x27;s Salesforce practice to a top-3 global SI.</p>
+<p class="ask"><b>How they help Weve:</b> US SI and alliance strategy, post-sale onboarding (Weve&#x27;s 2-day onboarding claim), US CS operating model.</p>
+<div class="flag">⚠ Previously shortlisted (Kebra) — balance load.</div>
+<div class="tags"><span class="tg">B2B SaaS</span><span class="tg">US</span><span class="tg">Alliances</span><span class="tg">Post-sales</span><span class="tg">SI partnerships</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/elisabethbykoff" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="CYB ENT">
+<div class="ch"><div><h3>Venancio Vindel</h3><div class="meta">Madrid, Spain · Onboarded </div></div>
+<div class="sc"><b>7.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>COO of Ebury for ~10 years (B2B payments, 30+ countries), where security teams reported to him; earlier co-founder/COO of IT-security company Innovae; now CEO of an AI fraud-prevention startup. Embodies Weve&#x27;s regulated mid-market FinTech buyer.</p>
+<p class="ask"><b>How they help Weve:</b> Buyer-side read on how a regulated FinTech evaluates and budgets an AI SOC; intros into payments/FinTech security leaders.</p>
+
+<div class="tags"><span class="tg">Fintech/Payments</span><span class="tg">IT security</span><span class="tg">COO</span><span class="tg">Security teams</span><span class="tg">Regulated ops</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/venancio-gallego-vindel-bba6261" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="FIN ENT">
+<div class="ch"><div><h3>Olivier Attia</h3><div class="meta">New York, United States · Onboarded </div></div>
+<div class="sc"><b>7.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Serial founder in New York; since 2013 runs Gershon Consulting helping European B2B SaaS, biotech and cyber companies set up and raise in the US.</p>
+<p class="ask"><b>How they help Weve:</b> US entity/landing plan, US cyber investor intros ahead of Series A.</p>
+<div class="flag">⚠ Previously shortlisted for US-entry briefs.</div>
+<div class="tags"><span class="tg">B2B SaaS</span><span class="tg">Cyber</span><span class="tg">US</span><span class="tg">US market entry</span><span class="tg">US fundraising</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://linkedin.com/in/olivierattia" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT">
+<div class="ch"><div><h3>Christophe Chol</h3><div class="meta">Paris, France · Approved to onboard </div></div>
+<div class="sc"><b>7.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Enterprise sales at IBM, Atos and Worldline, then CSO at Deepki (built the sales org, doubled ARR); fractional CRO for 35+ founders. His Talentium feedback (pick one motion, prove CAC/LTV and payback, build a buyer ROI dashboard) maps directly to Weve&#x27;s Macy&#x27;s-style ROI proof.</p>
+<p class="ask"><b>How they help Weve:</b> Office Hours on PoV→contract conversion, Weve&#x27;s ROI dashboard for CISOs, sales-ops stack.</p>
+<div class="flag">⚠ Office Hours only: told Alberto on 1 Dec 2026 he will not invest and prefers paid sessions — not eligible for the mentor team. Contact via christophe@saleslead.fr thread.</div>
+<div class="tags"><span class="tg">B2B SaaS</span><span class="tg">IT services</span><span class="tg">Payments</span><span class="tg">Fractional CRO</span><span class="tg">Sales ops</span><span class="tg">ROI dashboards</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/christophechol" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT">
+<div class="ch"><div><h3>Alain Bernard</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>7.4</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Head of Sales at Google Cloud and CRO EMEA at LumApps; validated expertise in SaaS pricing including infrastructure-cost allocation — relevant to Weve&#x27;s pricing by environment size/automation and its 90% marginal-margin claim.</p>
+<p class="ask"><b>How they help Weve:</b> Pricing architecture and gross-margin story, enterprise deal desk.</p>
+<div class="flag">⚠ Frequently shortlisted (Talentium, CRO bench).</div>
+<div class="tags"><span class="tg">Cloud</span><span class="tg">B2B SaaS</span><span class="tg">CRO</span><span class="tg">SaaS pricing</span><span class="tg">Enterprise sales</span></div>
+<div class="cf"><span>Confidence: High</span><div class="bar"><i style="width:90%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/alain-bernard-802b156/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT">
+<div class="ch"><div><h3>Aymeric Dupas</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>7.2</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Led 100+ person sales organisations at Oracle, BEA, Microsoft and Salesforce/Tableau; GM/CRO at ASTON iTF; documented expertise in sales compensation and ISV partner requirements.</p>
+<p class="ask"><b>How they help Weve:</b> Comp plan and quota design for the first AEs, ISV/marketplace requirements.</p>
+<div class="flag">⚠ Previously shortlisted for CRO brief.</div>
+<div class="tags"><span class="tg">Enterprise software</span><span class="tg">Sales comp/quotas</span><span class="tg">Sales leadership</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://linkedin.com/in/aymericdupas" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="CYB">
+<div class="ch"><div><h3>Roberto Ugo</h3><div class="meta">Porto, Portugal · Granola lead <span class="pill gr">Granola only</span></div></div>
+<div class="sc"><b>7.2</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Granola-only (Flowlines kick-off, Mar 2026). Was responsible for cybersecurity and software platforms at Vestas (global wind-turbine platform); sold his RTLS startup in 2015; Techstars mentor for fintech startups; Porto-based.</p>
+<p class="ask"><b>How they help Weve:</b> Enterprise CISO perspective from a large industrial, platform security due diligence.</p>
+<div class="flag">⚠ Not in the Affinity export (robertougo@gmail.com); already mentoring Flowlines.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Industrial software</span><span class="tg">Fintech</span><span class="tg">Exited founder</span><span class="tg">Platform security</span><span class="tg">Techstars mentor</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><span class="muted">No LinkedIn on file</span></div>
+</article><article class="card" data-tier="Strong" data-areas="CYB ENT">
+<div class="ch"><div><h3>Joris Paprzycki</h3><div class="meta">Lille, France · Onboarded </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Freelance IT transformation director at Decathlon, IBM, Advens (French managed-security/MSSP) and AG2R La Mondiale; onboarding scope includes cybersecurity and large-account negotiation. Has sat on the buyer side at a large retailer and an insurer.</p>
+<p class="ask"><b>How they help Weve:</b> Retail/insurance buyer lens (Tesco/Macy&#x27;s analogues), French MSSP market.</p>
+
+<div class="tags"><span class="tg">IT/Cybersecurity</span><span class="tg">Retail</span><span class="tg">Insurance</span><span class="tg">IT transformation</span><span class="tg">Large-account negotiation</span><span class="tg">M&amp;A carve-out</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/jorispaprzycki" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR ENT">
+<div class="ch"><div><h3>Fabrice Tusseau</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>President/CEO of APIXIT (cybersecurity integrator, part of a German group); ex-GM Westcon France, Enterasys, 3Com. Expressly asked to mentor cyber/AI-security startups.</p>
+<p class="ask"><b>How they help Weve:</b> French integrator/reseller channel, how integrators package AI-SOC services.</p>
+<div class="flag">⚠ Told the team his time is limited (parent-company budget negotiations); matched to Colibri.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Networking</span><span class="tg">Integrator/reseller</span><span class="tg">Channel</span><span class="tg">P&amp;L</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://LinkedIn.com/in/ftusseau" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR FIN">
+<div class="ch"><div><h3>Olivier Vautrin</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Product leader at Juniper, Pica8 and Google Cloud across networking/cloud/security lines ($70M run-rate launch); angel via Super Capital VC and SaaS Partners (seed stage).</p>
+<p class="ask"><b>How they help Weve:</b> Integration roadmap with cloud-security telemetry, Google Cloud relationships, angel ticket.</p>
+<div class="flag">⚠ Invests seed only (fits this priced Seed).</div>
+<div class="tags"><span class="tg">Networking</span><span class="tg">Cloud security</span><span class="tg">Product management</span><span class="tg">Angel (seed)</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/ovautrin/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR FIN">
+<div class="ch"><div><h3>Olivier Bonnet</h3><div class="meta">Paris, France · On hold </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>VP Engineering at Datadog (security monitoring and observability telemetry), ex-CPTO BlaBlaCar, 13 years at Apple; angel in 65+ startups.</p>
+<p class="ask"><b>How they help Weve:</b> Engineering scale-up for real-time telemetry ingestion, Datadog as integration/partner surface.</p>
+<div class="flag">⚠ Status on hold.</div>
+<div class="tags"><span class="tg">Observability/Security</span><span class="tg">Marketplace</span><span class="tg">VP Eng/CTO</span><span class="tg">Angel (65+ deals)</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/obonnet/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="ENT">
+<div class="ch"><div><h3>Thomas Vollmer</h3><div class="meta">Odense, Denmark · Onboarded </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>VP Sales Nordics at boost.ai (AI SaaS), Global Account Director at Salesforce, Key Account Executive at Google Cloud, with exposure to financial services/RegTech and retail accounts.</p>
+<p class="ask"><b>How they help Weve:</b> Selling AI automation to banks; Nordic FinTech doors.</p>
+
+<div class="tags"><span class="tg">Conversational AI</span><span class="tg">Financial services</span><span class="tg">Global accounts</span><span class="tg">Nordics</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/thomvol" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="CYB ENT">
+<div class="ch"><div><h3>Stephan Schmidt-Tank</h3><div class="meta">Stuttgart, Germany · Onboarded </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Former McKinsey Partner and senior MD/COO at Barclays and Absa, AWS; led DORA implementation at a global insurer and a global bank. DORA/NIS2 operational-resilience pressure is a buying trigger for Weve&#x27;s regulated mid-market wedge.</p>
+<p class="ask"><b>How they help Weve:</b> Framing Weve as DORA/NIS2 evidence and resilience tooling; bank/insurer procurement.</p>
+
+<div class="tags"><span class="tg">Banking</span><span class="tg">Insurance</span><span class="tg">Cloud</span><span class="tg">DORA</span><span class="tg">Tech risk</span><span class="tg">Regulatory change</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/schmidttank/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Strong" data-areas="PAR">
+<div class="ch"><div><h3>Mathilde Le Ray</h3><div class="meta">France · Approved to onboard </div></div>
+<div class="sc"><b>7.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>17 years across Microsoft and Google in partner management and alliances with global/regional SIs in France/EMEA.</p>
+<p class="ask"><b>How they help Weve:</b> Hyperscaler marketplace and co-sell paths, SI partner selection.</p>
+<div class="flag">⚠ Microsoft/Google are Weve competitors as well as partners — check positioning.</div>
+<div class="tags"><span class="tg">Cloud/AI</span><span class="tg">Hyperscaler alliances</span><span class="tg">GSI partnerships</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/mathildelr/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR">
+<div class="ch"><div><h3>Francisco Araujo</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>6.9</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>Partner/channel and alliance leader at AWS, Microsoft, HERE and Accenture with channel-growth outcomes in EMEA.</p>
+<p class="ask"><b>How they help Weve:</b> AWS Marketplace listing and co-sell (common procurement path for security tools).</p>
+<div class="flag">⚠ Previously shortlisted (Kebra).</div>
+<div class="tags"><span class="tg">Cloud</span><span class="tg">IoT</span><span class="tg">Channel strategy</span><span class="tg">AWS partner ecosystem</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/franciscoaraujo/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR">
+<div class="ch"><div><h3>Christian Kosiek</h3><div class="meta">n/a · Onboarded </div></div>
+<div class="sc"><b>6.9</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>Built indirect channels at Sophos (70% partner-driven revenue), Nortel, NEC, BMC and SAS; now an executive coach.</p>
+<p class="ask"><b>How they help Weve:</b> Partner-programme design, founder leadership coaching as Cian delegates.</p>
+
+<div class="tags"><span class="tg">IT security</span><span class="tg">Analytics software</span><span class="tg">Channel building</span><span class="tg">Exec coaching</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://linkedin.com/in/christiankosiek" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="ENT CYB">
+<div class="ch"><div><h3>Steve Vaile</h3><div class="meta">Paris, France · Onboarded </div></div>
+<div class="sc"><b>6.9</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Enterprise sales at network-management software companies acquired by IBM, EMC, BMC and CA; runs QSECDEF, a quantum-security community of ~700 paying members; exited founder outside tech.</p>
+<p class="ask"><b>How they help Weve:</b> Security-community visibility and events, enterprise ops-software sale.</p>
+<div class="flag">⚠ Matched to Colibri previously.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">Network management</span><span class="tg">Enterprise sales</span><span class="tg">Security community</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/stevevaile" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR">
+<div class="ch"><div><h3>Dieter Plaetinck</h3><div class="meta">Limassol, Cyprus · Onboarded </div></div>
+<div class="sc"><b>6.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>First engineer after Grafana Labs&#x27; founders; built Metrictank to ~2 billion active series. Deep on telemetry pipelines at scale and open-source GTM.</p>
+<p class="ask"><b>How they help Weve:</b> Ingestion architecture for the environment model, open-source/benchmark credibility (Head of Security Research plan).</p>
+
+<div class="tags"><span class="tg">Observability</span><span class="tg">Open source</span><span class="tg">Distributed systems</span><span class="tg">Founding engineer</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/dieterplaetinck" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR FIN">
+<div class="ch"><div><h3>Ludvig Hellberg</h3><div class="meta">Sweden · Onboarded </div></div>
+<div class="sc"><b>6.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Led global partner organisations at HP, Microsoft, OpenText and Sinch with alliances with SAP, Microsoft, AWS and Google; involved in 30–40 M&amp;A transactions.</p>
+<p class="ask"><b>How they help Weve:</b> Strategic-partner map and acquirer due-diligence expectations.</p>
+
+<div class="tags"><span class="tg">Enterprise software</span><span class="tg">Alliances</span><span class="tg">M&amp;A integration</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/ludvighellberg/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR FIN">
+<div class="ch"><div><h3>Michel Grunspan</h3><div class="meta">Lille, France · Onboarded </div></div>
+<div class="sc"><b>6.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span><span class="ac" style="--c:#f472b6">Series A readiness &amp; fundraising</span></div>
+<p>Acquired, grew and sold a cybersecurity distribution business; M&amp;A, restructuring and international sales experience.</p>
+<p class="ask"><b>How they help Weve:</b> Distribution economics and exit preparation.</p>
+
+<div class="tags"><span class="tg">Cybersecurity distribution</span><span class="tg">Exited founder</span><span class="tg">M&amp;A</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/michel-grunspan-8b07a6/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="ENT">
+<div class="ch"><div><h3>Istvan Vamossy</h3><div class="meta">Spain · Onboarded </div></div>
+<div class="sc"><b>6.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>Repeat early-stage operator focused on GTM and positioning for cyber SaaS (scanmeter/incyght.io, Boltonshield); angel in Scanmeter.</p>
+<p class="ask"><b>How they help Weve:</b> Category positioning against AI-SOC specialists vs. incumbents.</p>
+
+<div class="tags"><span class="tg">Cyber SaaS</span><span class="tg">Positioning</span><span class="tg">GTM</span><span class="tg">Interim COO</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/istvan-vamossy-97371473" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="CSX PAR">
+<div class="ch"><div><h3>Rodolphe Vernes</h3><div class="meta">Avignon, France · Onboarded </div></div>
+<div class="sc"><b>6.8</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#34d399">Customer success &amp; land-and-expand</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>15 years at Cornerstone OnDemand running services and integrations (190-person integrations team, &gt;$5M ARR integrations business); active mentor.</p>
+<p class="ask"><b>How they help Weve:</b> Integration factory and onboarding at scale — the Rubrik lesson (integration readiness) and the 2-day onboarding claim.</p>
+<div class="flag">⚠ Previously shortlisted (Talentium, Kebra).</div>
+<div class="tags"><span class="tg">Enterprise SaaS</span><span class="tg">HR tech</span><span class="tg">Services &amp; integrations</span><span class="tg">Deployment</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/rodolphevernes" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="ENT PAR">
+<div class="ch"><div><h3>Ioana Manea</h3><div class="meta">Bucharest, Romania · Approved to onboard </div></div>
+<div class="sc"><b>6.7</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>A decade at Cisco from systems engineer to systems architect, then GM of Cyber Arena România; presales leadership across Eastern Europe.</p>
+<p class="ask"><b>How they help Weve:</b> Solutions-engineering function and PoV technical playbook (David Fox&#x27;s role).</p>
+<div class="flag">⚠ Approved to onboard.</div>
+<div class="tags"><span class="tg">Cybersecurity</span><span class="tg">IT infrastructure</span><span class="tg">Presales</span><span class="tg">Vendor partnerships</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/maneaioana" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="CYB">
+<div class="ch"><div><h3>Rafał Kuszneruk</h3><div class="meta">Warsaw, Poland · Onboarded </div></div>
+<div class="sc"><b>6.7</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>~18 years at Citi on core banking, security engineering and cloud SDLC; now Senior Engineering Manager at Google Cloud.</p>
+<p class="ask"><b>How they help Weve:</b> Bank-grade technical validation of the platform, buyer persona of a large-bank security engineering org.</p>
+<div class="flag">⚠ Google employee — Google SecOps is a competitor.</div>
+<div class="tags"><span class="tg">Banking</span><span class="tg">Cloud</span><span class="tg">Security engineering</span><span class="tg">Cloud platforms</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/rafa%C5%82-kuszneruk-42712a3/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="CYB">
+<div class="ch"><div><h3>Kurt Schmid</h3><div class="meta">Linz, Austria · Approved to onboard </div></div>
+<div class="sc"><b>6.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>CEO/CTO roles at Utimaco and OMNIKEY (secure hardware) and Netcetera&#x27;s secure digital payments and digital banking divisions.</p>
+<p class="ask"><b>How they help Weve:</b> Bank security buyer lens in DACH.</p>
+<div class="flag">⚠ Approved to onboard.</div>
+<div class="tags"><span class="tg">Secure hardware</span><span class="tg">Digital banking</span><span class="tg">CEO/CTO</span><span class="tg">Payments security</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill fresh">New to shortlists</span><a href="https://www.linkedin.com/in/kuschmid" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="CYB">
+<div class="ch"><div><h3>Christophe Verbaere</h3><div class="meta">Geneva, Switzerland · Onboarded </div></div>
+<div class="sc"><b>6.6</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>20+ years as CTO/COO in Swiss private banking and asset management.</p>
+<p class="ask"><b>How they help Weve:</b> Swiss regulated-finance buyer perspective.</p>
+<div class="flag">⚠ Previously matched for space briefs.</div>
+<div class="tags"><span class="tg">Private banking</span><span class="tg">IT</span><span class="tg">CTO/COO</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://www.linkedin.com/in/christophe-verbaere/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="PAR">
+<div class="ch"><div><h3>Timoté Geimer</h3><div class="meta">Brussels, Belgium · Onboarded </div></div>
+<div class="sc"><b>6.5</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#fbbf24">Partnerships, channel &amp; strategic</span></div>
+<p>Interim CPO/product-org architect incl. Intigriti (bug-bounty security platform); exited HR-SaaS founder.</p>
+<p class="ask"><b>How they help Weve:</b> Product org design and research-led marketing in security.</p>
+
+<div class="tags"><span class="tg">Security (bug bounty)</span><span class="tg">B2B SaaS</span><span class="tg">Interim CPO</span><span class="tg">Exited founder</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://linkedin.com/in/timotegeimer" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="ENT">
+<div class="ch"><div><h3>Antoine Villata</h3><div class="meta">San Francisco, United States · On hold </div></div>
+<div class="sc"><b>6.5</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#a78bfa">Enterprise sales &amp; PoV conversion</span></div>
+<p>President &amp; CEO Planisware North America: scaled the region from &lt;$10M to &gt;$100M with a 250-person org.</p>
+<p class="ask"><b>How they help Weve:</b> US enterprise org build-out post Series A.</p>
+<div class="flag">⚠ On hold.</div>
+<div class="tags"><span class="tg">Enterprise SaaS</span><span class="tg">US</span><span class="tg">North America GM</span></div>
+<div class="cf"><span>Confidence: Medium</span><div class="bar"><i style="width:62%"></i></div><span class="pill prev">Shortlisted before</span><a href="https://linkedin.com/in/antoinevillata" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</article><article class="card" data-tier="Qualified" data-areas="CYB">
+<div class="ch"><div><h3>Toby White</h3><div class="meta">UK (Cambridge) · Granola lead <span class="pill gr">Granola only</span></div></div>
+<div class="sc"><b>6.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Granola-only (mentor check-in, Mar 2026): Cambridge background with data-security expertise; building his own startup, invests small tickets.</p>
+<p class="ask"><b>How they help Weve:</b> Data-security product feedback.</p>
+<div class="flag">⚠ Not in Affinity; routed to mentorship track — profile thin.</div>
+<div class="tags"><span class="tg">Data security</span><span class="tg">Founder</span></div>
+<div class="cf"><span>Confidence: Low</span><div class="bar"><i style="width:35%"></i></div><span class="pill fresh">New to shortlists</span><span class="muted">No LinkedIn on file</span></div>
+</article><article class="card" data-tier="Qualified" data-areas="CYB">
+<div class="ch"><div><h3>Eric Steadman</h3><div class="meta">n/a · Granola lead <span class="pill gr">Granola only</span></div></div>
+<div class="sc"><b>6.0</b><small>DMF</small></div></div>
+<div class="chips"><span class="ac" style="--c:#22d3ee">Cyber domain &amp; CISO access</span></div>
+<p>Granola-only (mentor check-in, Mar 2026): early-stage CTO at Klarna for ~10 years — the archetypal FinTech technical buyer.</p>
+<p class="ask"><b>How they help Weve:</b> FinTech CTO buyer lens.</p>
+<div class="flag">⚠ Not investing at the time; application form pending.</div>
+<div class="tags"><span class="tg">Fintech</span><span class="tg">CTO</span></div>
+<div class="cf"><span>Confidence: Low</span><div class="bar"><i style="width:35%"></i></div><span class="pill fresh">New to shortlists</span><span class="muted">No LinkedIn on file</span></div>
+</article></div>
+
+<h2 id="dash">Dashboard</h2>
+<div class="charts">
+<div class="box"><h4>DMF score distribution</h4><canvas id="c1"></canvas></div>
+<div class="box"><h4>Confidence distribution</h4><canvas id="c2"></canvas></div>
+<div class="box"><h4>Geographic spread</h4><canvas id="c3"></canvas></div>
+<div class="box"><h4>Mentoring-area coverage</h4><canvas id="c4"></canvas></div>
+<div class="box"><h4>Sector expertise (top 10)</h4><canvas id="c5"></canvas></div>
+<div class="box"><h4>Skill distribution (top 10)</h4><canvas id="c6"></canvas></div>
+<div class="box" style="grid-column:1/-1;height:380px"><h4>Benchmark — top 12 DMF scores</h4><canvas id="c7" style="max-height:320px"></canvas></div>
+</div>
+
+<h2 id="conf">Confidence & method</h2>
+<div class="grid">
+<div class="box conf"><div class="ring"><div>78</div></div><div><b>Global confidence: 78/100.</b><br><span class="muted">Cyber depth is better than in most past engagements (~10 genuine security operators: ex-CISOs, security-vendor sellers, an identity-SaaS exit), but nobody has built or sold an AI-SOC/SIEM product, there is no Irish security operator, and US CISO networks are thin (mostly via Shruti Tournatory and Philip Hoyer). Several strong fits carry conflict checks (Microsoft/Google employees) or capacity limits.</span></div></div>
+<div class="box"><h4>Method</h4><ul><li>535 Affinity mentors scored (staff excluded) using the mentor export, 3,338 notes (truncated at admin markers, name-anchored for long transcripts) and the 542 enriched profiles</li><li>Founder/exit and cyber-operator pass first; then theme scoring across 11 themes (cyber, enterprise sales, CS, partnerships, fundraising, AI/data infra, regulated finance, retail, IE/UK/US, defence)</li><li>Manual review of ~120 candidates; DMF = notes/enriched evidence (~85%) + structured fields (~15%)</li><li>Granola transcripts searched for cyber/CISO mentor leads (4 Granola-only profiles added)</li><li>Prior shortlists checked to limit recycling: generic GTM names are kept below the security-native operators</li></ul></div>
+<div class="box"><h4>Before intros</h4><ul><li>Conflict checks: Simone Pezzoli and Mathilde Le Ray (Microsoft), Rafał Kuszneruk (Google), Shruti Tournatory (ICONIQ)</li><li>Capacity: Carlo Schupp (Flowlines lead + Colibri), Fabrice Tusseau</li><li>Colibri overlap: Carlo, Henrik, Fabrice and Steve were matched to Colibri (AI security) — confirm no competitive conflict</li><li>Christophe Chol: Office Hours only (no investment)</li><li>Perks: none listed; Weve's needs are people-led</li></ul></div>
+</div>
+<footer>Inovexus Founders Club · Weve Security mentor matching · Sources: First IC Memo (Notion), Affinity mentor export & notes (22 Jul 2026), Enriched Mentor Profiles (28 Sep 2026), Granola meetings</footer>
+</main>
+<script>
+const D={"score": {"labels": ["6.0\u20136.9", "7.0\u20137.9", "8.0\u20138.9", "9.0+"], "data": [16, 21, 10, 3]}, "conf": {"labels": ["High", "Medium", "Low"], "data": [15, 33, 2]}, "geo": {"labels": ["France", "Spain", "USA", "DACH", "Nordics", "Benelux", "Other/unknown", "Portugal", "Ireland/UK", "CEE", "Italy", "Other"], "data": [16, 6, 5, 5, 4, 3, 3, 2, 2, 2, 1, 1]}, "area": {"labels": ["Cyber domain & CISO access", "Enterprise sales & PoV conversion", "Customer success & land-and-expand", "Partnerships, channel & strategic", "Series A readiness & fundraising"], "data": [19, 25, 5, 23, 16], "colors": ["#22d3ee", "#a78bfa", "#34d399", "#fbbf24", "#f472b6"]}, "sec": {"labels": ["Cybersecurity", "B2B SaaS", "Cloud", "Enterprise SaaS", "SaaS", "Networking", "Banking", "Enterprise software", "Fintech", "US"], "data": [13, 9, 6, 4, 3, 3, 3, 3, 3, 3]}, "sk": {"labels": ["Exited founder", "Enterprise sales", "CRO", "CEO/CTO", "Exit", "Market entry", "M&A", "Sales leadership", "Channel", "Angel"], "data": [5, 4, 4, 2, 2, 2, 2, 2, 2, 2]}, "bench": {"labels": ["Carlo Schupp", "Simone Pezzoli", "Henrik Davidsson", "Philip Hoyer", "Renaud Perrier", "R\u00e9gis Cazenave", "Miguel Angel Fa\u00f1anas Martinez", "Ranny Nachmias", "Christophe Aulnette", "Shruti Tournatory", "Frederic Kingue Johnson", "Pierrick Joliveau"], "data": [9.4, 9.2, 9.0, 8.6, 8.6, 8.6, 8.5, 8.4, 8.3, 8.2, 8.2, 8.0]}};
+Chart.defaults.color='#8ea0bd';Chart.defaults.borderColor='#24324f';
+const pal=['#22d3ee','#a78bfa','#34d399','#fbbf24','#f472b6','#60a5fa','#fb7185','#4ade80','#facc15','#c084fc','#2dd4bf','#f97316'];
+const bar=(id,d,opt={})=>new Chart(document.getElementById(id),{type:'bar',data:{labels:d.labels,datasets:[{data:d.data,backgroundColor:d.colors||pal,borderRadius:6}]},options:Object.assign({plugins:{legend:{display:false}},maintainAspectRatio:false},opt)});
+bar('c1',D.score);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:D.conf.labels,datasets:[{data:D.conf.data,backgroundColor:['#34d399','#fbbf24','#fb7185'],borderWidth:0}]},options:{maintainAspectRatio:false}});
+bar('c3',D.geo,{indexAxis:'y'});
+bar('c4',D.area,{indexAxis:'y'});
+bar('c5',D.sec,{indexAxis:'y'});
+bar('c6',D.sk,{indexAxis:'y'});
+bar('c7',D.bench,{scales:{y:{min:6,max:10}}});
+document.querySelectorAll('#f button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#f button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;
+document.querySelectorAll('.card').forEach(c=>{c.style.display=(f==='all'||c.dataset.tier===f||c.dataset.areas.split(' ').includes(f))?'':'none'})});
+</script></body></html>
